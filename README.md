@@ -2,10 +2,10 @@
 
 Checks an Expo project's `app.json`, `eas.json` and `package.json` for config mistakes that fail `eas build` or store submission, before you wait in the build queue.
 
-Requires Node 20 or newer. No dependencies, no network, and it does not run your project code.
+Requires Node 20 or newer (not on npm yet; npx runs it straight from GitHub). No dependencies, no network, and it does not run your project code.
 
 ```bash
-npx expo-build-doctor
+npx github:Tthanh2k6/expo-build-doctor
 ```
 
 ## Example
@@ -50,14 +50,14 @@ There are 21 rule IDs, listed below. They follow the [Expo app config](https://d
 Check another folder and exit with `1` on warnings too:
 
 ```bash
-npx expo-build-doctor ./apps/mobile --fail-on warnings
+npx github:Tthanh2k6/expo-build-doctor ./apps/mobile --fail-on warnings
 ```
 
 For a dynamic `app.config.js` or `app.config.ts`, export the resolved config first and pass it in:
 
 ```bash
 npx expo config --json > .expo-config.json
-npx expo-build-doctor --app-config .expo-config.json
+npx github:Tthanh2k6/expo-build-doctor --app-config .expo-config.json
 ```
 
 ## Options
