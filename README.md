@@ -1,6 +1,8 @@
 # expo-build-doctor
 
-A Node.js CLI (Node 20 or newer, no dependencies) that reads an Expo project's `app.json`, `eas.json` and `package.json` and reports configuration problems that tend to fail `eas build` or store submission. It is for Expo developers who want to catch these before waiting in the build queue. It does not run your project code and does not use the network.
+Checks an Expo project's `app.json`, `eas.json` and `package.json` for config mistakes that fail `eas build` or store submission, before you wait in the build queue.
+
+Requires Node 20 or newer. No dependencies, no network, and it does not run your project code.
 
 ```bash
 npx expo-build-doctor
@@ -77,7 +79,7 @@ expo-build-doctor [project-dir] [options]
 | `-h, --help` | - | Show help text and exit `0`. |
 | `-v, --version` | - | Print version number and exit `0`. |
 
-### Exit Codes
+### Exit codes
 
 - `0`: No findings met or exceeded the `--fail-on` threshold.
 - `1`: One or more findings matched `--fail-on`.
@@ -85,7 +87,7 @@ expo-build-doctor [project-dir] [options]
 
 ## Rules
 
-| Code | Severity | What It Checks |
+| Code | Severity | What it checks |
 | :--- | :--- | :--- |
 | `EBD-VER-001` | `warn` | `eas.json` omits `cli.appVersionSource` (`"remote"` or `"local"`). |
 | `EBD-VER-002` | `error` | `cli.appVersionSource: "remote"` combined with `runtimeVersion.policy: "nativeVersion"`. |
